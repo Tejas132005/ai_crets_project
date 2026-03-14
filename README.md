@@ -16,6 +16,25 @@ A modular Django REST Framework API system for an EdTech company that manages **
 
 ---
 
+## 📦 Installed Apps
+
+The project is structured into multiple decoupled apps as listed in `settings.py`:
+
+```python
+INSTALLED_APPS = [
+    # ... django default and third party apps ...
+    'vendor',
+    'product',
+    'course',
+    'certification',
+    'vendor_product_mapping',
+    'product_course_mapping',
+    'course_certification_mapping',
+]
+```
+
+---
+
 ## 📁 Project Structure
 
 ```
@@ -120,9 +139,23 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
+### 7. Load Seed Data (Optional)
+
+You can quickly populate the database with sample records to test the API out-of-the-box, or add custom records via the Django admin panel:
+
+```bash
+python manage.py loaddata sample_data.json
+```
+
 ---
 
 ## 📖 API Documentation
+
+The Swagger documentation automatically provides detailed specifications for all REST endpoints, which includes:
+- request body schemas
+- response schemas
+- query parameters
+- HTTP status codes
 
 | URL | Description |
 |---|---|
@@ -234,6 +267,23 @@ curl -X POST http://localhost:8000/api/vendor-product-mappings/ \
 
 ```bash
 curl http://localhost:8000/api/products/?vendor_id=1
+```
+
+### Error Response Examples
+
+The API returns helpful HTTP status codes and details when a request cannot be processed successfully:
+
+- **400 Bad Request**: Input validation failures (e.g. missing fields, blank names)
+- **404 Not Found**: Requesting a non-existent entity by ID
+- **409 Conflict**: Duplicate mappings or single-primary-per-parent constraints
+
+**Example (409 Conflict)**:
+```json
+{
+  "non_field_errors": [
+    "A primary product mapping already exists for this vendor."
+  ]
+}
 ```
 
 ---
