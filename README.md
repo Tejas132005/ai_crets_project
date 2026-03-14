@@ -54,43 +54,50 @@ ai_crets_project/
 │   ├── serializers.py
 │   ├── views.py
 │   ├── urls.py
-│   └── admin.py 
+│   ├── admin.py 
+│   └── tests.py            # Unit tests
 ├── product/                 # Product master app
 │   ├── models.py
 │   ├── serializers.py
 │   ├── views.py
 │   ├── urls.py
-│   └── admin.py
+│   ├── admin.py
+│   └── tests.py            # Unit tests
 ├── course/                  # Course master app
 │   ├── models.py
 │   ├── serializers.py
 │   ├── views.py
 │   ├── urls.py
-│   └── admin.py
+│   ├── admin.py
+│   └── tests.py            # Unit tests
 ├── certification/           # Certification master app
 │   ├── models.py
 │   ├── serializers.py
 │   ├── views.py
 │   ├── urls.py
-│   └── admin.py
+│   ├── admin.py
+│   └── tests.py            # Unit tests
 ├── vendor_product_mapping/  # Vendor ↔ Product mapping
 │   ├── models.py
 │   ├── serializers.py
 │   ├── views.py
 │   ├── urls.py
-│   └── admin.py
+│   ├── admin.py
+│   └── tests.py            # Unit tests
 ├── product_course_mapping/  # Product ↔ Course mapping
 │   ├── models.py
 │   ├── serializers.py
 │   ├── views.py
 │   ├── urls.py
-│   └── admin.py
+│   ├── admin.py
+│   └── tests.py            # Unit tests
 └── course_certification_mapping/  # Course ↔ Certification mapping
     ├── models.py
     ├── serializers.py
     ├── views.py
     ├── urls.py
-    └── admin.py
+    ├── admin.py
+    └── tests.py            # Unit tests
 ```
 
 ---
@@ -284,6 +291,47 @@ The API returns helpful HTTP status codes and details when a request cannot be p
     "A primary product mapping already exists for this vendor."
   ]
 }
+```
+
+---
+
+## 🔬 Testing
+
+To ensure the reliability of the endpoints, validation rules, and error handling, comprehensive unit test suites are available for each application under their respective `tests.py` files.
+
+### 1. Run All Tests
+Execute all unit tests across the entire project utilizing Django’s test runner:
+
+```bash
+python manage.py test
+```
+
+### 2. Example Test Case Configuration
+
+Here is an example extracted directly from the system showing how tests are structured.
+
+**File reference:** `certification/tests.py`
+
+```python
+from rest_framework import status
+from rest_framework.test import APIClient
+from django.test import TestCase
+
+class CertificationAPITest(TestCase):
+    """Test suite for Certification API endpoints."""
+
+    def setUp(self):
+        self.client = APIClient()
+
+    def test_create_certification_success(self):
+        """POST /api/certifications/ with valid data should create certification."""
+        data = {"name": "GCP Professional", "code": "GCP-PCA", "description": "Google Cloud cert"}
+        response = self.client.post("/api/certifications/", data, format="json")
+        
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(response.data["name"], "GCP Professional")
+        self.assertIn("id", response.data)
+        self.assertIn("created_at", response.data)
 ```
 
 ---

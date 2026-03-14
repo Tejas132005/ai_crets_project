@@ -1,6 +1,6 @@
 """
 Django settings for edtech_api project.
-"""
+""" 
 import os
 from pathlib import Path
 
